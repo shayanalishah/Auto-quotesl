@@ -1,0 +1,140 @@
+
+---
+
+# `public/styles.css`
+```css
+/* public/styles.css - mobile-first, responsive, clean */
+
+:root{
+  --bg: #0b1220;
+  --card: linear-gradient(180deg, #0f1724 0%, #0b1220 100%);
+  --accent: #2dd4bf;
+  --muted: #96a0b3;
+  --glass: rgba(255,255,255,0.04);
+  --tile: #0f1724;
+}
+
+*{box-sizing:border-box}
+html,body,#__next{height:100%;}
+body{
+  margin:0;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(45,212,191,0.06), transparent),
+              var(--bg);
+  color: #e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+  padding:30px 16px;
+}
+
+/* container */
+.container{
+  max-width:1100px;
+  margin: 0 auto;
+}
+
+/* header */
+.header{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-bottom:28px;
+}
+.logo{
+  width:56px;
+  height:56px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,#06b6d4,#3b82f6);
+  box-shadow: 0 8px 24px rgba(3,7,18,0.6);
+  flex:0 0 56px;
+}
+.logo svg{width:34px;height:34px}
+.title{
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:-0.3px;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:4px;
+}
+
+/* hero / tiles layout */
+.hero{
+  display:flex;
+  gap:20px;
+  align-items:stretch;
+  margin-bottom:26px;
+  flex-wrap:wrap;
+}
+.tile{
+  background:var(--tile);
+  border-radius:14px;
+  padding:22px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+  text-decoration:none;
+  color:inherit;
+  flex: 1 1 calc(33% - 13px);
+  min-width:220px;
+  transition: transform .18s ease, box-shadow .18s ease;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:8px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.tile:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 36px rgba(3,7,18,0.7);
+}
+.tile h3{margin:0;font-size:18px}
+.tile p{margin:0;color:var(--muted);font-size:13px}
+
+/* offers list */
+.offers {
+  display:grid;
+  gap:12px;
+  margin-top:8px;
+}
+.offer-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  text-decoration:none;
+  color:inherit;
+}
+.offer-info{display:flex; gap:12px; align-items:center}
+.badge{
+  font-size:12px;
+  background:rgba(255,255,255,0.03);
+  padding:6px 10px;
+  border-radius:999px;
+  color:var(--muted);
+}
+
+/* footer / small */
+.small{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:22px;
+  text-align:center;
+}
+
+/* responsive */
+@media (max-width:900px){
+  .hero{gap:14px}
+  .tile{flex:1 1 100%}
+  .header{gap:12px}
+  .title{font-size:18px}
+}
